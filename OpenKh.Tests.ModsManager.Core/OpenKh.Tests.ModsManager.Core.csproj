@@ -22,5 +22,6 @@
 
     <ItemGroup>
         <ProjectReference Include="../OpenKh.ModsManager.Core/OpenKh.ModsManager.Core.csproj" />
+        <ProjectReference Include="../OpenKh.Command.ModsManager/OpenKh.Command.ModsManager.csproj" ReferenceOutputAssembly="false" />
     </ItemGroup>
 </Project>

@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>openkh-mods</AssemblyName>
+    <RootNamespace>OpenKh.Command.ModsManager</RootNamespace>
+    <!-- Runs on a newer .NET runtime too (Fedora ships .NET 10). -->
+    <RollForward>Major</RollForward>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="McMaster.Extensions.CommandLineUtils" Version="4.1.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\OpenKh.ModsManager.Core\OpenKh.ModsManager.Core.csproj" />
+  </ItemGroup>
+
+</Project>

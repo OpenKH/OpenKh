@@ -914,16 +914,7 @@ namespace OpenKh.Tools.ModsManager.ViewModels
                         {
                             if (ConfigurationService.PanaceaInstalled)
                             {
-                                string panaceaSettings = Path.Combine(ConfigurationService.PcReleaseLocation, "panacea_settings.txt");
-                                if (!File.Exists(panaceaSettings))
-                                {
-                                    File.WriteAllLines(Path.Combine(ConfigurationService.PcReleaseLocation, "panacea_settings.txt"),
-                                    [
-                                    $"mod_path={Path.GetFullPath(Path.Combine(ConfigurationService.CompiledModPath,".."))}",
-                                    $"show_console={false}",
-                                    ]);
-                                }
-                                File.AppendAllText(panaceaSettings, "\nquick_launch=" + _launchGame);
+                                Services.PanaceaSettings.PrepareLaunch(ConfigurationService.PcReleaseLocation, Services.PanaceaSettings.ModPathFor(ConfigurationService.CompiledModPath), _launchGame);
                             }
                             processStartInfo = new ProcessStartInfo
                             {
@@ -949,16 +940,7 @@ namespace OpenKh.Tools.ModsManager.ViewModels
                         {
                             if (ConfigurationService.PanaceaInstalled)
                             {
-                                string panaceaSettings = Path.Combine(ConfigurationService.PcReleaseLocationKH3D, "panacea_settings.txt");
-                                if (!File.Exists(panaceaSettings))
-                                {
-                                        File.WriteAllLines(Path.Combine(ConfigurationService.PcReleaseLocationKH3D, "panacea_settings.txt"),
-                                        [
-                                        $"mod_path={Path.GetFullPath(Path.Combine(ConfigurationService.CompiledModPath,".."))}",
-                                        $"show_console={false}",
-                                        ]);
-                                }
-                                File.AppendAllText(panaceaSettings, "\nquick_launch=" + _launchGame);
+                                Services.PanaceaSettings.PrepareLaunch(ConfigurationService.PcReleaseLocationKH3D, Services.PanaceaSettings.ModPathFor(ConfigurationService.CompiledModPath), _launchGame);
                             }
                             processStartInfo = new ProcessStartInfo
                             {
@@ -984,16 +966,7 @@ namespace OpenKh.Tools.ModsManager.ViewModels
                         {
                             if (ConfigurationService.PanaceaInstalled)
                             {
-                                string panaceaSettings = Path.Combine(ConfigurationService.PcReleaseLocation, "panacea_settings.txt");
-                                if (!File.Exists(panaceaSettings))
-                                {
-                                    File.WriteAllLines(Path.Combine(ConfigurationService.PcReleaseLocation, "panacea_settings.txt"),
-                                    [
-                                    $"mod_path={Path.GetFullPath(Path.Combine(ConfigurationService.CompiledModPath,".."))}",
-                                    $"show_console={false}",
-                                    ]);
-                                }
-                                File.AppendAllText(panaceaSettings, "\nquick_launch=" + _launchGame);
+                                Services.PanaceaSettings.PrepareLaunch(ConfigurationService.PcReleaseLocation, Services.PanaceaSettings.ModPathFor(ConfigurationService.CompiledModPath), _launchGame);
                             }
                             processStartInfo = new ProcessStartInfo
                             {
@@ -1017,18 +990,9 @@ namespace OpenKh.Tools.ModsManager.ViewModels
                     {
                         if (Directory.Exists(ConfigurationService.PcReleaseLocationKH3D))
                         {
-                            string panaceaSettings = Path.Combine(ConfigurationService.PcReleaseLocationKH3D, "panacea_settings.txt");
                             if (ConfigurationService.PanaceaInstalled)
                             {
-                                if (!File.Exists(panaceaSettings))
-                                {
-                                    File.WriteAllLines(Path.Combine(ConfigurationService.PcReleaseLocationKH3D, "panacea_settings.txt"),
-                                    [
-                                    $"mod_path={Path.GetFullPath(Path.Combine(ConfigurationService.CompiledModPath,".."))}",
-                                    $"show_console={false}",
-                                    ]);
-                                }
-                                File.AppendAllText(panaceaSettings, "\nquick_launch=" + _launchGame);
+                                Services.PanaceaSettings.PrepareLaunch(ConfigurationService.PcReleaseLocationKH3D, Services.PanaceaSettings.ModPathFor(ConfigurationService.CompiledModPath), _launchGame);
                             }
                             processStartInfo = new ProcessStartInfo
                             {
@@ -1580,21 +1544,16 @@ namespace OpenKh.Tools.ModsManager.ViewModels
                     return;
                 }
 
-                string panaceaSettings = Path.Combine(configTargetPath, "panacea_settings.txt");
-                string[] lines = File.Exists(panaceaSettings) ? File.ReadAllLines(panaceaSettings) : Array.Empty<string>();
-                string textToWrite = $"mod_path={Path.GetFullPath(Path.Combine(ConfigurationService.CompiledModPath,".."))}\r\n";
-                foreach (string entry in lines)
+                // Other lines (dev_path, quick_launch, keys this app does not know) are kept as they are.
+                Services.PanaceaSettings.Update(configTargetPath, new[]
                 {
-                    if (entry.Contains("dev_path"))
-                    {
-                        textToWrite += entry;
-                        break;
-                    }
-                }
-                textToWrite += $"\r\nshow_console={_panaceaConsoleEnabled}\r\n" +
-                    $"debug_log={_panaceaDebugLogEnabled}\r\nsound_debug={_panaceaSoundDebugEnabled}\r\n" +
-                    $"enable_cache={_panaceaCacheEnabled}\r\nquick_menu={_panaceaQuickMenuEnabled}";
-                File.WriteAllText(panaceaSettings, textToWrite);
+                    ("mod_path", Services.PanaceaSettings.ModPathFor(ConfigurationService.CompiledModPath)),
+                    ("show_console", $"{_panaceaConsoleEnabled}"),
+                    ("debug_log", $"{_panaceaDebugLogEnabled}"),
+                    ("sound_debug", $"{_panaceaSoundDebugEnabled}"),
+                    ("enable_cache", $"{_panaceaCacheEnabled}"),
+                    ("quick_menu", $"{_panaceaQuickMenuEnabled}"),
+                });
             }
         }
 
