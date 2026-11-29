@@ -1,0 +1,34 @@
+<v:DialogWindow xmlns="https://github.com/avaloniaui"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:vm="using:OpenKh.Tools.ModsManager.Avalonia.ViewModels"
+                xmlns:v="using:OpenKh.Tools.ModsManager.Avalonia.Views"
+                x:Class="OpenKh.Tools.ModsManager.Avalonia.Views.CollectionSettingsWindow"
+                x:DataType="vm:CollectionSettingsViewModel"
+                Title="Collection Settings" Width="640" Height="420" WindowStartupLocation="CenterOwner">
+  <Grid ColumnDefinitions="2*,10,*" Margin="8">
+    <ListBox ItemsSource="{Binding Options}" SelectedItem="{Binding Selected}">
+      <ListBox.ItemTemplate>
+        <DataTemplate x:DataType="vm:CollectionOptionViewModel">
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <CheckBox IsChecked="{Binding Enabled}" VerticalAlignment="Center" />
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Text="{Binding Name}" FontWeight="Bold" />
+              <TextBlock Text="{Binding Author}" />
+            </StackPanel>
+          </StackPanel>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+    <Panel Grid.Column="2">
+      <StackPanel IsVisible="{Binding IsOptionUnselected}" Spacing="8">
+        <TextBlock TextWrapping="Wrap" Text="The selected mod info will be displayed here." />
+        <TextBlock TextWrapping="Wrap" Text="To have a mod included in patching tick the box next to it." />
+        <TextBlock TextWrapping="Wrap" Text="After selecting the mods you wish to run with close this window and follow your normal 'Build' process with either the 'Build' or 'Build and Run' commands." />
+      </StackPanel>
+      <StackPanel IsVisible="{Binding IsOptionSelected}">
+        <TextBlock Text="{Binding Selected.Name}" FontWeight="Bold" TextWrapping="Wrap" />
+        <TextBlock Text="{Binding Selected.Author}" TextWrapping="Wrap" />
+      </StackPanel>
+    </Panel>
+  </Grid>
+</v:DialogWindow>

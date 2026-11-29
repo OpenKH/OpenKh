@@ -188,6 +188,10 @@ namespace OpenKh.Tools.ModsManager.Services
                     else
                         _str = String.Join(Path.DirectorySeparatorChar, _splitStr.Skip(1));
                 }
+                else
+                {
+                    _str = String.Join(Path.DirectorySeparatorChar, _splitStr);
+                }
 
                 progressOutput?.Invoke($"Extracting '{_str}'...");
                 progressNumber?.Invoke((float)entryExtractCount / entryCount);
@@ -507,7 +511,7 @@ namespace OpenKh.Tools.ModsManager.Services
                     isCollection = true;
                     modPath = GetCollectionPath(modName);
                 }
-                RepositoryService.FetchAndResetUponOrigin(modPath, progressOutput, progressNumber);
+                RepositoryService.FetchAndResetUponOrigin(modPath, progressOutput, progressNumber).GetAwaiter().GetResult();
                 var metadata = GetMetadata(modPath);
                 if (isCollection && !metadata.IsCollection)
                     MoveFromCollection(modName);

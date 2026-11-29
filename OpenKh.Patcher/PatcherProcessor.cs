@@ -48,9 +48,13 @@ namespace OpenKh.Patcher
                 DestinationPath = destinationPath;
             }
 
-            public string GetOriginalAssetPath(string path) => Path.Combine(OriginalAssetPath, path);
-            public string GetSourceModAssetPath(string path) => Path.Combine(SourceModAssetPath, path);
-            public string GetDestinationPath(string path) => Path.Combine(DestinationPath, path);
+            public string GetOriginalAssetPath(string path) => Path.Combine(OriginalAssetPath, Native(path));
+            public string GetSourceModAssetPath(string path) => Path.Combine(SourceModAssetPath, Native(path));
+            public string GetDestinationPath(string path) => Path.Combine(DestinationPath, Native(path));
+
+            // mod.yml files written on Windows use '\' in names; on other systems it is not a separator.
+            private static string Native(string path) =>
+                path == null || OperatingSystem.IsWindows() ? path : path.Replace('\\', '/');
             public void EnsureDirectoryExists(string fileName) => Directory.CreateDirectory(Path.GetDirectoryName(fileName));
             public void CopyOriginalFile(string fileName, string dstFile)
             {

@@ -31,17 +31,10 @@ namespace OpenKh.Tools.ModsManager
             }
         }
 
-        public static void Handle(Exception ex)
-        {
-            switch (ex)
-            {
-                case RepositoryNotFoundException _:
-                    UserPrompt.Current.ShowError(ex.Message, "Repository not found");
-                    break;
-                default:
-                    UserPrompt.Current.ShowError(ex.Message, "Generic error");
-                    break;
-            }
-        }
+        public static void Handle(Exception ex) => UserPrompt.Current.ShowError(ex.Message, TitleFor(ex));
+
+        /// <summary>The error box title the Mods Manager uses for an exception.</summary>
+        public static string TitleFor(Exception ex) =>
+            ex is RepositoryNotFoundException ? "Repository not found" : "Generic error";
     }
 }

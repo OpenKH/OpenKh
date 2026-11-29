@@ -1,0 +1,14 @@
+<v:DialogWindow xmlns="https://github.com/avaloniaui"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:vm="using:OpenKh.Tools.ModsManager.Avalonia.ViewModels"
+                xmlns:v="using:OpenKh.Tools.ModsManager.Avalonia.Views"
+                x:Class="OpenKh.Tools.ModsManager.Avalonia.Views.ProgressWindow"
+                x:DataType="vm:ProgressViewModel"
+                Title="{Binding Title}" Width="400" SizeToContent="Height" CanResize="False"
+                WindowStartupLocation="CenterOwner">
+  <StackPanel Margin="12" Spacing="8">
+    <TextBlock Text="{Binding Heading}" TextWrapping="Wrap" FontWeight="Bold" />
+    <ProgressBar Minimum="0" Maximum="1" Value="{Binding ProgressValue}" Height="16" />
+    <TextBlock Text="{Binding ProgressText}" TextWrapping="Wrap" />
+  </StackPanel>
+</v:DialogWindow>

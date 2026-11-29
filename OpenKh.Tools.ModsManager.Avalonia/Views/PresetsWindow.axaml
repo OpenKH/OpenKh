@@ -1,0 +1,29 @@
+<v:DialogWindow xmlns="https://github.com/avaloniaui"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:vm="using:OpenKh.Tools.ModsManager.Avalonia.ViewModels"
+                xmlns:v="using:OpenKh.Tools.ModsManager.Avalonia.Views"
+                x:Class="OpenKh.Tools.ModsManager.Avalonia.Views.PresetsWindow"
+                x:DataType="vm:PresetsViewModel"
+                Title="Presets" Width="340" Height="320" CanResize="False" WindowStartupLocation="CenterOwner">
+  <v:DialogWindow.KeyBindings>
+    <KeyBinding Gesture="Escape" Command="{Binding CloseCommand}" />
+  </v:DialogWindow.KeyBindings>
+  <DockPanel Margin="8">
+    <StackPanel DockPanel.Dock="Bottom" Spacing="4" Margin="0,8,0,0">
+      <TextBlock Text="Name Preset" />
+      <Grid ColumnDefinitions="*,Auto">
+        <TextBox Text="{Binding NewName}" Watermark="Enter New Preset Name">
+          <TextBox.KeyBindings>
+            <KeyBinding Gesture="Enter" Command="{Binding SaveCommand}" />
+          </TextBox.KeyBindings>
+        </TextBox>
+        <Button Grid.Column="1" Content="Save" Command="{Binding SaveCommand}" Margin="4,0,0,0" />
+      </Grid>
+    </StackPanel>
+    <StackPanel DockPanel.Dock="Right" Spacing="4" Margin="6,0,0,0">
+      <Button Content="Apply" Command="{Binding ApplyCommand}" HorizontalAlignment="Stretch" />
+      <Button Content="Remove" Command="{Binding RemoveCommand}" HorizontalAlignment="Stretch" />
+    </StackPanel>
+    <ListBox ItemsSource="{Binding PresetList}" SelectedItem="{Binding SelectedPreset}" />
+  </DockPanel>
+</v:DialogWindow>

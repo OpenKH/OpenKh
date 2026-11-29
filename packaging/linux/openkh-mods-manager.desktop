@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=OpenKH Mods Manager
+GenericName=Mods Manager
+Comment=Install, order and build mods for the Kingdom Hearts PC games
+Exec=openkh-mods-manager
+Icon=openkh-mods-manager
+Terminal=false
+Categories=Game;
+Keywords=Kingdom Hearts;OpenKH;mods;Panacea;
+StartupWMClass=openkh-mods-manager

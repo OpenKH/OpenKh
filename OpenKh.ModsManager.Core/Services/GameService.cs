@@ -77,6 +77,15 @@ namespace OpenKh.Tools.ModsManager.Services
 
         public static GameInfoModel Lookup(string gameId) => Games.FirstOrDefault(x => x.Id == gameId);
 
+        /// <summary>True when the folder holds extracted data of a PC collection game.</summary>
+        public static bool IsPcGameDataFound(string gameDataLocation) =>
+            !string.IsNullOrEmpty(gameDataLocation) &&
+            (FolderContainsUniqueFile("kh2", Path.Combine(gameDataLocation, "kh2")) ||
+            FolderContainsUniqueFile("kh1", Path.Combine(gameDataLocation, "kh1")) ||
+            Directory.Exists(Path.Combine(gameDataLocation, "bbs", "message")) ||
+            Directory.Exists(Path.Combine(gameDataLocation, "Recom", "SYS")) ||
+            Directory.Exists(Path.Combine(gameDataLocation, "kh3d", "setdata")));
+
         public static bool FolderContainsUniqueFile(string gameId, string path)
         {
             var game = Lookup(gameId);

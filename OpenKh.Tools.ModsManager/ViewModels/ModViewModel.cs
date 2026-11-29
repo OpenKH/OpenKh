@@ -38,25 +38,12 @@ namespace OpenKh.Tools.ModsManager.ViewModels
             _model = model;
             _changeModEnableState = changeModEnableState;
 
-            var nameIndex = Source.IndexOf('/');
-            if (nameIndex > 0 && Repository.IsValid(_model.Path))
-            {
-                Author = Source[0..nameIndex];
-                Name = Source[(nameIndex + 1)..];
-
-                var _fetchRepository = new Repository(_model.Path);
-                var _fetchRemoteUrl = _fetchRepository.Network.Remotes.ElementAt(0).Url.TrimEnd('/');
-
-                SourceUrl = _fetchRemoteUrl;
-                ReportBugUrl = _fetchRemoteUrl + "/issues";
-
-                AuthorUrl = _fetchRemoteUrl.Substring(0, _fetchRemoteUrl.LastIndexOf('/') + 1);
-            }
-            else
-            {
-                Author = _model.Metadata?.OriginalAuthor;
-                Name = Source;
-            }
+            var links = ModSource.Links(Source, _model.Path, _model.Metadata?.OriginalAuthor);
+            Author = links.Author;
+            Name = links.Name;
+            SourceUrl = links.SourceUrl;
+            ReportBugUrl = links.ReportBugUrl;
+            AuthorUrl = links.AuthorUrl;
 
             ReadMetadata();
             if (IsCollection)

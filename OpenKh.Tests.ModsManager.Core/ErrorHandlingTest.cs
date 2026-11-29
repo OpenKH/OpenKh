@@ -52,6 +52,13 @@ namespace OpenKh.Tests.ModsManager
         }
 
         [Fact]
+        public void TitleFor_MatchesTheWindowsAppTitles()
+        {
+            Assert.Equal("Repository not found", ErrorHandling.TitleFor(new RepositoryNotFoundException("a/b")));
+            Assert.Equal("Generic error", ErrorHandling.TitleFor(new IOException("x")));
+        }
+
+        [Fact]
         public void DefaultPrompt_DeclinesAndNeverThrows()
         {
             var p = new DecliningUserPrompt();

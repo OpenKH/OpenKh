@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>openkh-mods-manager</AssemblyName>
+    <RootNamespace>OpenKh.Tools.ModsManager.Avalonia</RootNamespace>
+    <Nullable>disable</Nullable>
+    <!-- Runs on a newer .NET runtime too (Fedora ships .NET 10). -->
+    <RollForward>Major</RollForward>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <AssemblyTitle>Mods Manager</AssemblyTitle>
+    <Product>Mods Manager - OpenKH</Product>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.1.6" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.1.6" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.6" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\OpenKh.ModsManager.Core\OpenKh.ModsManager.Core.csproj" />
+  </ItemGroup>
+
+</Project>

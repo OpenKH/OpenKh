@@ -1,0 +1,14 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="OpenKh.Tools.ModsManager.Avalonia.Views.MessageDialog"
+        SizeToContent="WidthAndHeight" MaxWidth="560" CanResize="False"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+  <StackPanel Margin="16" Spacing="16">
+    <SelectableTextBlock x:Name="Message" TextWrapping="Wrap" MaxWidth="520" />
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+      <Button x:Name="YesButton" Content="Yes" MinWidth="72" IsDefault="True" />
+      <Button x:Name="NoButton" Content="No" MinWidth="72" IsCancel="True" />
+      <Button x:Name="OkButton" Content="OK" MinWidth="72" IsDefault="True" IsCancel="True" />
+    </StackPanel>
+  </StackPanel>
+</Window>

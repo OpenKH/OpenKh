@@ -397,37 +397,11 @@ namespace OpenKh.Tools.ModsManager.ViewModels
                 {
                     try
                     {
-                        string PanaceaSourceLocation = Path.Combine(AppContext.BaseDirectory, "OpenKH.Panacea.dll");
+                        var windows = Process.GetProcessesByName("winlogon").Length > 0;
                         if (ConfigurationService.PcReleaseLocation != null)
-                        {
-                            string PanaceaDestinationLocation = Path.Combine(ConfigurationService.PcReleaseLocation, "DBGHELP.dll");
-                            string PanaceaAlternateLocation = Path.Combine(ConfigurationService.PcReleaseLocation, "version.dll");
-                            if (Process.GetProcessesByName("winlogon").Length > 0)
-                            {
-                                File.Copy(PanaceaSourceLocation, PanaceaDestinationLocation, true);
-                                File.Delete(PanaceaAlternateLocation);
-                            }
-                            else
-                            {
-                                File.Copy(PanaceaSourceLocation, PanaceaAlternateLocation, true);
-                                File.Delete(PanaceaDestinationLocation);
-                            }
-                        }
+                            PanaceaInstaller.CopyProxy(ConfigurationService.PcReleaseLocation, AppContext.BaseDirectory, windows);
                         if (ConfigurationService.PcReleaseLocationKH3D != null)
-                        {
-                            string PanaceaDestinationLocationkh3d = Path.Combine(ConfigurationService.PcReleaseLocationKH3D, "DBGHELP.dll");
-                            string PanaceaAlternateLocationkh3d = Path.Combine(ConfigurationService.PcReleaseLocationKH3D, "version.dll");
-                            if (Process.GetProcessesByName("winlogon").Length > 0)
-                            {
-                                File.Copy(PanaceaSourceLocation, PanaceaDestinationLocationkh3d, true);
-                                File.Delete(PanaceaAlternateLocationkh3d);
-                            }
-                            else
-                            {
-                                File.Copy(PanaceaSourceLocation, PanaceaAlternateLocationkh3d, true);
-                                File.Delete(PanaceaDestinationLocationkh3d);
-                            }
-                        }
+                            PanaceaInstaller.CopyProxy(ConfigurationService.PcReleaseLocationKH3D, AppContext.BaseDirectory, windows);
                         ConfigurationService.Updated = false;
                         MessageBox.Show(
                                $"Panacea has successfully been updated alongside Mods Manager.\nIf you notice any mod loading bugs you might still want to uninstall and reinstall Panacea just in case.",
@@ -1560,12 +1534,7 @@ namespace OpenKh.Tools.ModsManager.ViewModels
         // PRESETS
         public void SavePreset(string presetName)
         {
-            string name = string.Join("+", presetName.Split(Path.GetInvalidFileNameChars()));
-            List<string> enabledMods = ModsList
-            .Where(x => x.Enabled)
-            .Select(x => x.Source)
-            .ToList();
-            File.WriteAllLines(Path.Combine(ConfigurationService.PresetPath, name + ".txt"), enabledMods);
+            string name = Presets.Save(presetName, ModsList.Where(x => x.Enabled).Select(x => x.Source));
             if (!PresetList.Contains(name))
             {
                 PresetList.Add(name);
@@ -1573,16 +1542,16 @@ namespace OpenKh.Tools.ModsManager.ViewModels
         }
         public void RemovePreset(string presetName)
         {
-            File.Delete(Path.Combine(ConfigurationService.PresetPath, presetName + ".txt"));
+            Presets.Remove(presetName);
             PresetList.Remove(presetName);
         }
 
         public void LoadPreset(string presetName)
         {
-            string filename = Path.Combine(ConfigurationService.PresetPath, presetName + ".txt");
-            if (File.Exists(filename))
+            var presetMods = Presets.Load(presetName);
+            if (presetMods != null)
             {
-                ConfigurationService.EnabledMods = File.ReadAllLines(filename);
+                ConfigurationService.EnabledMods = presetMods;
                 ReloadModsList();
                 if (ModsList.Count > 0)
                     _ = FetchUpdates();
@@ -1599,9 +1568,9 @@ namespace OpenKh.Tools.ModsManager.ViewModels
                 PresetList = new ObservableCollection<string>();
 
             PresetList.Clear();
-            foreach (string presetFilePath in Directory.GetFiles(ConfigurationService.PresetPath))
+            foreach (string preset in Presets.List())
             {
-                PresetList.Add(Path.GetFileNameWithoutExtension(presetFilePath));
+                PresetList.Add(preset);
             }
         }
     }

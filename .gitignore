@@ -340,3 +340,6 @@ OpenKh.WinShell.Output/
 
 # VS History
 .vshistory
+
+# Linux packages built by packaging/linux/build-rpm.sh
+/target/

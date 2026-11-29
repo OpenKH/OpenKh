@@ -1,0 +1,169 @@
+<v:DialogWindow xmlns="https://github.com/avaloniaui"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:vm="using:OpenKh.Tools.ModsManager.Avalonia.ViewModels"
+                xmlns:v="using:OpenKh.Tools.ModsManager.Avalonia.Views"
+                x:Class="OpenKh.Tools.ModsManager.Avalonia.Views.SetupWizardWindow"
+                x:DataType="vm:SetupWizardViewModel"
+                Title="{Binding Title}" Width="440" Height="620" CanResize="False"
+                WindowStartupLocation="CenterOwner">
+  <v:DialogWindow.Styles>
+    <Style Selector="TextBlock.text">
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="Margin" Value="0,0,0,6" />
+    </Style>
+    <Style Selector="Run.warning">
+      <Setter Property="Foreground" Value="Red" />
+    </Style>
+  </v:DialogWindow.Styles>
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Padding="12,10" Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}">
+      <StackPanel>
+        <TextBlock Text="{Binding PageTitle}" FontWeight="Bold" FontSize="15" TextWrapping="Wrap" />
+        <TextBlock Text="{Binding PageDescription}" TextWrapping="Wrap" />
+      </StackPanel>
+    </Border>
+    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="6" Margin="12,8">
+      <Button Content="&lt; Back" Command="{Binding BackCommand}" MinWidth="72" />
+      <Button Content="Next &gt;" Command="{Binding NextCommand}" MinWidth="72" IsVisible="{Binding !IsLastPage}" IsDefault="True" />
+      <Button Content="Finish" Command="{Binding FinishCommand}" MinWidth="72" IsVisible="{Binding IsLastPage}" IsDefault="True" />
+      <Button Content="Cancel" Command="{Binding CancelCommand}" MinWidth="72" IsEnabled="{Binding IsNotExtracting}" />
+    </StackPanel>
+
+    <ScrollViewer Padding="12,8">
+      <Panel>
+        <!-- Game edition -->
+        <StackPanel IsVisible="{Binding IsGameEditionPage}" Spacing="4">
+          <TextBlock Text="Game edition" />
+          <ComboBox SelectedIndex="0" HorizontalAlignment="Stretch" IsEnabled="False">
+            <ComboBoxItem Content="PC Release" />
+          </ComboBox>
+          <TextBlock Classes="text" Margin="0,8,0,0" Text="Select if you have the Japanese version or the Global version." />
+          <ComboBox SelectedIndex="{Binding LanguageIndex}" HorizontalAlignment="Stretch">
+            <ComboBoxItem Content="Global" />
+            <ComboBoxItem Content="Japanese" />
+          </ComboBox>
+          <TextBlock Classes="text" Margin="0,8,0,0" Text="Select the launcher you use for the supported Kingdom Hearts games." />
+          <ComboBox SelectedIndex="{Binding LauncherIndex}" HorizontalAlignment="Stretch">
+            <ComboBoxItem Content="Steam" />
+            <ComboBoxItem Content="Other" />
+          </ComboBox>
+          <TextBlock Classes="text" Margin="0,8,0,0"
+                     Text="Mod Manager supports both the 1.5+2.5 collection and KH3D from the 2.8 collection choose the filepath for at least one of the collections." />
+          <Button Content="Detect Installations" Command="{Binding DetectInstallsCommand}" HorizontalAlignment="Stretch" />
+          <TextBlock Classes="text" Margin="0,8,0,0" Text="Folder location of the PC release of 1.5+2.5" />
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBox Text="{Binding PcReleaseLocation}" />
+            <Button Grid.Column="1" Content="…" Command="{Binding SelectPcReleaseCommand}" Margin="4,0,0,0" />
+          </Grid>
+          <TextBlock Classes="text" Margin="0,8,0,0" Text="Folder location of the PC release of 2.8" />
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBox Text="{Binding PcReleaseLocationKH3D}" />
+            <Button Grid.Column="1" Content="…" Command="{Binding SelectPcRelease28Command}" Margin="4,0,0,0" />
+          </Grid>
+          <TextBlock Classes="text" Margin="0,8,0,0" Text="NOTE: Always be sure to use a supported version or risk breaking compatibility" />
+        </StackPanel>
+
+        <!-- Panacea -->
+        <StackPanel IsVisible="{Binding IsPanaceaPage}" Spacing="4">
+          <TextBlock Text="Game Collection" />
+          <ComboBox SelectedIndex="{Binding GameCollection}" HorizontalAlignment="Stretch">
+            <ComboBoxItem Content="KINGDOM HEARTS HD 1.5+2.5 ReMIX" />
+            <ComboBoxItem Content="KINGDOM HEARTS HD 2.8 Final Chapter Prologue" />
+          </ComboBox>
+          <TextBlock Classes="text" Margin="0,8,0,0"
+                     Text="Panacea allows the PC version of Kingdom Hearts to load the mods you have installed, without modifying the game files. Panacea will run every time you start the game and attempt to load built mods. To uninstall Panacea, click Remove Panacea button." />
+          <StackPanel IsVisible="{Binding IsPanaceaNotInstalled}" Spacing="4">
+            <TextBlock Classes="text"
+                       Text="It seems you do not have Panacea installed or you are running a different version than the one compatible with this version of Mods Manager. We need your permission to install it into the game's folder. If you choose not to install, you may need to use one of the Build and Patch options to apply mods to your game." />
+            <Button Content="Install Panacea" Command="{Binding InstallPanaceaCommand}" HorizontalAlignment="Stretch" />
+          </StackPanel>
+          <StackPanel IsVisible="{Binding IsPanaceaInstalled}" Spacing="4">
+            <TextBlock Classes="text" Text="OpenKH Panacea is installed!" />
+            <Button Content="Remove Panacea" Command="{Binding RemovePanaceaCommand}" HorizontalAlignment="Stretch" />
+          </StackPanel>
+          <StackPanel IsVisible="{Binding IsProtonOptionMissing}" Spacing="4" Margin="0,8,0,0">
+            <TextBlock Classes="text">
+              <Run Classes="warning" Text="WARNING" />
+              <Run Text="Under Proton the game loads Panacea only with this launch option. In Steam, open the game's Properties, General, Launch Options, and add:" />
+            </TextBlock>
+            <SelectableTextBlock Text="{Binding NeededLaunchOption}" FontFamily="monospace" TextWrapping="Wrap" />
+          </StackPanel>
+          <TextBlock Classes="text" IsVisible="{Binding IsProtonOptionSet}" Margin="0,8,0,0"
+                     Text="Steam's launch option for Panacea under Proton is set." />
+        </StackPanel>
+
+        <!-- Lua Backend -->
+        <StackPanel IsVisible="{Binding IsLuaBackendPage}" Spacing="4">
+          <TextBlock Text="Game Collection" />
+          <ComboBox SelectedIndex="{Binding GameCollection}" HorizontalAlignment="Stretch">
+            <ComboBoxItem Content="KINGDOM HEARTS HD 1.5+2.5 ReMIX" />
+            <ComboBoxItem Content="KINGDOM HEARTS HD 2.8 Final Chapter Prologue" />
+          </ComboBox>
+          <TextBlock Classes="text" Margin="0,8,0,0" IsVisible="{Binding IsLuaBackendNotInstalled}"
+                     Text="It seems you have not installed Lua Backend for use with Panacea. If you wish to do this press the button below. Also if you wish to have OpenKH configure it so Lua Backend can load scripts installed in Mod Manager check the games below." />
+          <TextBlock Classes="text" Margin="0,8,0,0" IsVisible="{Binding IsLuaBackendInstalled}"
+                     Text="Lua Backend is installed! for use with Panacea. If you have not already and wish to configure it so it runs scripts from mods installed into OpenKH check the games below and press the configure button." />
+          <WrapPanel IsVisible="{Binding IsCollection1525}">
+            <CheckBox Content="KH1" IsChecked="{Binding LuaKh1}" Margin="0,0,12,0" />
+            <CheckBox Content="KH2" IsChecked="{Binding LuaKh2}" Margin="0,0,12,0" />
+            <CheckBox Content="BBS" IsChecked="{Binding LuaBbs}" Margin="0,0,12,0" />
+            <CheckBox Content="ReCoM" IsChecked="{Binding LuaRecom}" />
+          </WrapPanel>
+          <CheckBox Content="KH3D" IsChecked="{Binding LuaKh3d}" IsVisible="{Binding IsCollection28}" />
+          <Button Content="Install and Configure Lua Backend" Command="{Binding InstallLuaBackendCommand}"
+                  IsVisible="{Binding IsLuaBackendNotInstalled}" HorizontalAlignment="Stretch" />
+          <Button Content="Configure Lua Backend" Command="{Binding ConfigureLuaBackendCommand}"
+                  IsVisible="{Binding IsLuaBackendInstalled}" HorizontalAlignment="Stretch" />
+          <TextBlock Classes="text" Margin="0,8,0,0" Text="If you wish to uninstall Lua Backend completely press the button below." />
+          <Button Content="Uninstall Lua Backend" Command="{Binding RemoveLuaBackendCommand}" HorizontalAlignment="Stretch" />
+        </StackPanel>
+
+        <!-- Game data -->
+        <StackPanel IsVisible="{Binding IsGameDataPage}" Spacing="4">
+          <TextBlock Classes="text"
+                     Text="OpenKH can extract all games in the 1.5 + 2.5 collection and KH3D from the 2.8 collection. Check the games below you wish to extract. If you do not see the game you want to use Mod Manager for please go back to the Game Edition page and make sure you selected the correct filepath. Size values are rounded up." />
+          <WrapPanel IsVisible="{Binding Has1525}">
+            <CheckBox Content="KH1-23GB" IsChecked="{Binding ExtractKh1}" Margin="0,0,12,0" />
+            <CheckBox Content="KH2-43GB" IsChecked="{Binding ExtractKh2}" Margin="0,0,12,0" />
+            <CheckBox Content="BBS-19GB" IsChecked="{Binding ExtractBbs}" Margin="0,0,12,0" />
+            <CheckBox Content="ReCoM-14GB" IsChecked="{Binding ExtractRecom}" />
+          </WrapPanel>
+          <CheckBox Content="KH3D-51GB" IsChecked="{Binding ExtractKh3d}" IsVisible="{Binding Has28}" />
+          <TextBlock Text="Extraction folder location:" Margin="0,6,0,0" />
+          <Grid ColumnDefinitions="*,Auto" IsEnabled="{Binding IsNotExtracting}">
+            <TextBox Text="{Binding GameDataLocation}" />
+            <Button Grid.Column="1" Content="…" Command="{Binding SelectGameDataLocationCommand}" Margin="4,0,0,0" />
+          </Grid>
+          <TextBlock Classes="text" IsVisible="{Binding IsGameDataNotFound}" Text="You do not have any extracted data from a supported game." />
+          <TextBlock Classes="text" IsVisible="{Binding IsGameDataFound}" Text="You already have extracted data from a supported game." />
+          <TextBlock Classes="text"
+                     Text="Press the button below to initialize the game extraction. Depending on the speed of your storage, if its a hard drive or an SSD, and how many games selected to extract extraction time may vary a lot." />
+          <Button Content="Extract game data" Command="{Binding ExtractGameDataCommand}" HorizontalAlignment="Stretch" />
+          <ProgressBar Minimum="0" Maximum="1" Value="{Binding ExtractionProgress}" Height="14" IsVisible="{Binding IsExtracting}" />
+          <TextBlock Classes="text" IsVisible="{Binding IsExtractionComplete}" Text="The extraction of the game's data succeded!" />
+          <TextBlock Classes="text" Margin="0,8,0,0">
+            <Run Classes="warning" Text="WARNING" />
+            <Run Text="If you do not extract a games data only Lua Scripts will function properly. Only check the box below if you will only be installing Lua Scripts in Mods Manager." />
+          </TextBlock>
+          <CheckBox Content="Skip Game Extraction" IsChecked="{Binding OverrideGameDataFound}" />
+          <TextBlock Classes="text" Margin="0,8,0,0">
+            <Run Classes="warning" Text="WARNING" />
+            <Run Text="If you do not have the space to extract the remastered files for each game (which are about 80% of the sizes listed above) you can check the box below to skip extracting them. The consequence of doing so depends on the game:" />
+            <LineBreak /><LineBreak />
+            <Run Text="- KH1 there are important data files that are needed for modifying the game beyond just visual." />
+            <LineBreak /><LineBreak />
+            <Run Text="- KH2 there is only images so some mods may have visual issues because of this." />
+            <LineBreak /><LineBreak />
+            <Run Text="- Other games I don't know I am unaware of people modifying the games in similar methods to KH1 and KH2 (This information mainly comes from KH1 AP Rando and KH2 Standalone and AP Rando." />
+          </TextBlock>
+          <CheckBox Content="Skip Extracting Remastered Files" IsChecked="{Binding SkipRemastered}" />
+        </StackPanel>
+
+        <!-- Last page -->
+        <StackPanel IsVisible="{Binding IsLastPage}">
+          <TextBlock Classes="text" Text="You successfully configured OpenKH Mods Manager. Have fun with all the amazing mods that the community has to offer!" />
+        </StackPanel>
+      </Panel>
+    </ScrollViewer>
+  </DockPanel>
+</v:DialogWindow>

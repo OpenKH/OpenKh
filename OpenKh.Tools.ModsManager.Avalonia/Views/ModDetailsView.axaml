@@ -1,0 +1,31 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:OpenKh.Tools.ModsManager.Avalonia.ViewModels"
+             xmlns:v="using:OpenKh.Tools.ModsManager.Avalonia.Views"
+             x:Class="OpenKh.Tools.ModsManager.Avalonia.Views.ModDetailsView"
+             x:DataType="vm:ModViewModel">
+  <StackPanel Spacing="6">
+    <TextBlock x:Name="DetailsTitle" Text="{Binding Name}" FontWeight="Bold" TextWrapping="Wrap" />
+    <StackPanel IsVisible="{Binding IsHosted}" Spacing="4">
+      <HyperlinkButton Content="{Binding Author}" NavigateUri="{Binding AuthorUrl}" Padding="0" />
+      <StackPanel IsVisible="{Binding IsUpdateAvailable}" Spacing="4">
+        <TextBlock Text="{Binding UpdateText}" />
+        <Button Content="Download updates" Command="{Binding UpdateCommand}" />
+      </StackPanel>
+    </StackPanel>
+    <Image MaxWidth="256" MaxHeight="144" HorizontalAlignment="Left" IsVisible="{Binding HasPreview}"
+           Source="{Binding PreviewPath, Converter={x:Static v:PathToBitmapConverter.Instance}}" />
+    <TextBlock Text="{Binding Description}" TextWrapping="Wrap" />
+    <StackPanel IsVisible="{Binding IsHosted}" Orientation="Horizontal" Spacing="12">
+      <HyperlinkButton Content="Mod source code" NavigateUri="{Binding SourceUrl}" Padding="0" />
+      <HyperlinkButton Content="Report bug" NavigateUri="{Binding ReportBugUrl}" Padding="0" />
+    </StackPanel>
+    <TextBlock IsVisible="{Binding IsLocal}" FontStyle="Italic" TextWrapping="Wrap"
+               Text="This mod is available only locally and it is not linked to any GitHub repository." />
+    <Button Content="Collection Settings" IsVisible="{Binding IsCollection}" Command="{Binding CollectionSettingsCommand}"
+            ToolTip.Tip="Control which optional mod files are patched for this collection." />
+    <Expander Header="Files to patch">
+      <SelectableTextBlock Text="{Binding FilesToPatch}" TextWrapping="Wrap" />
+    </Expander>
+  </StackPanel>
+</UserControl>

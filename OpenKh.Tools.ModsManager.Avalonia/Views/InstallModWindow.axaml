@@ -1,0 +1,30 @@
+<v:DialogWindow xmlns="https://github.com/avaloniaui"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:vm="using:OpenKh.Tools.ModsManager.Avalonia.ViewModels"
+                xmlns:v="using:OpenKh.Tools.ModsManager.Avalonia.Views"
+                x:Class="OpenKh.Tools.ModsManager.Avalonia.Views.InstallModWindow"
+                x:DataType="vm:InstallModViewModel"
+                Title="Install a new mod or Lua Script..." Width="380" SizeToContent="Height" CanResize="False"
+                WindowStartupLocation="CenterOwner">
+  <v:DialogWindow.KeyBindings>
+    <KeyBinding Gesture="Escape" Command="{Binding CloseCommand}" />
+    <KeyBinding Gesture="Enter" Command="{Binding InstallCommand}" />
+  </v:DialogWindow.KeyBindings>
+  <StackPanel Margin="12" Spacing="6">
+    <TextBlock Text="Add a new mod from GitHub" />
+    <TextBox x:Name="RepositoryBox" Text="{Binding RepositoryName}" Watermark="eg. openkh/my-kingdomhearts-mod" />
+    <TextBlock Text="Install a Mod Archive or Lua Script" Margin="0,8,0,0" />
+    <Button Command="{Binding SelectLocalFileCommand}" HorizontalAlignment="Stretch">
+      <TextBlock Text="Select and install Mod Archive or Lua Script" TextWrapping="Wrap" />
+    </Button>
+    <Expander Header="More Options" HorizontalAlignment="Stretch">
+      <StackPanel Spacing="4">
+        <TextBlock Text="Hosted Platform (optional)" />
+        <TextBox Text="{Binding PlatformURL}" Watermark="eg. https://github.com/" />
+        <TextBlock Text="Branch (optional)" />
+        <TextBox Text="{Binding BranchName}" Watermark="eg. main" />
+      </StackPanel>
+    </Expander>
+    <Button Content="Install" Command="{Binding InstallCommand}" HorizontalAlignment="Right" MinWidth="80" IsDefault="True" />
+  </StackPanel>
+</v:DialogWindow>

@@ -1,0 +1,52 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:OpenKh.Tools.ModsManager.Avalonia.ViewModels"
+             xmlns:v="using:OpenKh.Tools.ModsManager.Avalonia.Views"
+             x:Class="OpenKh.Tools.ModsManager.Avalonia.Views.ModManagerView"
+             x:DataType="vm:MainViewModel">
+  <Grid ColumnDefinitions="*,32,10,282" Margin="4">
+    <DockPanel>
+      <TextBlock DockPanel.Dock="Top" Text="Highest priority" FontStyle="Italic" Opacity="0.7" Margin="4,0,0,2" />
+      <TextBlock DockPanel.Dock="Bottom" Text="Lowest priority" FontStyle="Italic" Opacity="0.7" Margin="4,2,0,0" />
+      <ListBox x:Name="ModList" ItemsSource="{Binding ModsList}" SelectedItem="{Binding SelectedValue}">
+        <ListBox.KeyBindings>
+          <KeyBinding Gesture="Space" Command="{Binding ToggleSelectedCommand}" />
+        </ListBox.KeyBindings>
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="vm:ModViewModel">
+            <StackPanel Orientation="Horizontal" Height="64" Spacing="6">
+              <CheckBox IsChecked="{Binding Enabled}" VerticalAlignment="Center">
+                <Image Width="64" Height="64"
+                       Source="{Binding IconPath, Converter={x:Static v:PathToBitmapConverter.Instance}}" />
+              </CheckBox>
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="{Binding Name}" FontWeight="Bold" />
+                <TextBlock Text="{Binding Author}" />
+                <TextBlock Text="Update available" IsVisible="{Binding IsUpdateAvailable}" Foreground="#569CD6" />
+              </StackPanel>
+            </StackPanel>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </DockPanel>
+
+    <StackPanel Grid.Column="1" Spacing="4" Margin="2,20,0,0">
+      <Button Content="⇑" Command="{Binding MoveTopCommand}" ToolTip.Tip="Moves Selected mod to the top." HorizontalAlignment="Stretch" />
+      <Button Content="▲" Command="{Binding MoveUpCommand}" ToolTip.Tip="Moves selected mod up increasing its priority." HorizontalAlignment="Stretch" />
+      <Button Content="▼" Command="{Binding MoveDownCommand}" ToolTip.Tip="Moves selected mod down decreasing its priority." HorizontalAlignment="Stretch" />
+      <Button Content="+" Command="{Binding AddModCommand}" ToolTip.Tip="Install a new mod." HorizontalAlignment="Stretch" />
+      <Button Content="×" Command="{Binding RemoveModCommand}" ToolTip.Tip="Delete selected mod." HorizontalAlignment="Stretch" />
+    </StackPanel>
+
+    <Panel Grid.Column="3">
+      <StackPanel IsVisible="{Binding IsModUnselected}" Spacing="8">
+        <TextBlock TextWrapping="Wrap" Text="The selected mod info will be displayed here." />
+        <TextBlock TextWrapping="Wrap" Text="To add a new mod click the '+' button or go to the Mods menu. A simple mod to add for testing can be 'OpenKH/mod-template'." />
+        <TextBlock TextWrapping="Wrap" Text="Once you have selected the mods you want to, go to the menu 'Mod Loader' and then select 'Build and Run'! The 'Build' is only required when the content of a mod or the selected mod changes. If you are unsure, you can just always use 'Build and Run'." />
+      </StackPanel>
+      <ScrollViewer IsVisible="{Binding IsModSelected}">
+        <v:ModDetailsView DataContext="{Binding SelectedValue}" />
+      </ScrollViewer>
+    </Panel>
+  </Grid>
+</UserControl>
