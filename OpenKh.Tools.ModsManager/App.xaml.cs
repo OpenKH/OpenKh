@@ -13,6 +13,8 @@ namespace OpenKh.Tools.ModsManager
     {
         public App()
         {
+            UserPrompt.Current = new Services.WpfUserPrompt();
+
             // Capture unhandled exceptions
             AppDomain.CurrentDomain.UnhandledException += (s, e) =>
                 LogUnhandledException((Exception)e.ExceptionObject, "AppDomain.CurrentDomain.UnhandledException");

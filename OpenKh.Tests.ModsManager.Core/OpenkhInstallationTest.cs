@@ -5,7 +5,7 @@ namespace OpenKh.Tests.ModsManager
 {
     public class OpenkhInstallationTest
     {
-        [Theory]
+        [SkippableTheory]
         [InlineData(@"C:\OpenKh", @"C:\OpenKh")]
         [InlineData(@"C:\OpenKh\Apps", @"C:\OpenKh")]
         [InlineData(@"C:\OpenKh\apps", @"C:\OpenKh")]
@@ -13,6 +13,23 @@ namespace OpenKh.Tests.ModsManager
         [InlineData(@"C:\OpenKh\apps\modmanager", @"C:\OpenKh")]
         public void GetDirectoryReturnsInstallationRoot(string applicationDirectory, string expectedDirectory)
         {
+            Skip.IfNot(OperatingSystem.IsWindows());
+            Assert.Equal(
+                Path.GetFullPath(expectedDirectory),
+                OpenkhInstallation.GetDirectory(applicationDirectory),
+                ignoreCase: true
+            );
+        }
+
+        [SkippableTheory]
+        [InlineData("/opt/OpenKh", "/opt/OpenKh")]
+        [InlineData("/opt/OpenKh/Apps", "/opt/OpenKh")]
+        [InlineData("/opt/OpenKh/apps", "/opt/OpenKh")]
+        [InlineData("/opt/OpenKh/Apps/ModManager", "/opt/OpenKh")]
+        [InlineData("/opt/OpenKh/apps/modmanager", "/opt/OpenKh")]
+        public void GetDirectoryReturnsInstallationRoot_Unix(string applicationDirectory, string expectedDirectory)
+        {
+            Skip.If(OperatingSystem.IsWindows());
             Assert.Equal(
                 Path.GetFullPath(expectedDirectory),
                 OpenkhInstallation.GetDirectory(applicationDirectory),

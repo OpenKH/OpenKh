@@ -3,7 +3,6 @@ using OpenKh.Common;
 using OpenKh.Patcher;
 using OpenKh.Tools.ModsManager.Exceptions;
 using OpenKh.Tools.ModsManager.Models;
-using OpenKh.Tools.ModsManager.ViewModels;
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
@@ -11,8 +10,7 @@ using System.IO;
 using System.IO.Compression;
 using System.Linq;
 using System.Threading.Tasks;
-using System.Windows;
-using static OpenKh.Tools.ModsManager.Helpers;
+using static OpenKh.Tools.ModsManager.ErrorHandling;
 
 namespace OpenKh.Tools.ModsManager.Services
 {
@@ -20,6 +18,9 @@ namespace OpenKh.Tools.ModsManager.Services
     {
         private const string ModMetadata = "mod.yml";
         private const string DefaultGitBranch = "main";
+
+        /// <summary>Set when the user agreed to overwrite an installed mod.</summary>
+        public static bool OverwriteMod { get; set; }
 
         private static string[] _gameList = new string[]
         {
@@ -157,17 +158,13 @@ namespace OpenKh.Tools.ModsManager.Services
             var modPath = GetModPath(modName);
             if (Directory.Exists(modPath))
             {
-                var errorMessage = MessageBox.Show($"A mod with the name '{modName}' already exists. Do you want to overwrite the mod install.", "Warning", MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No, MessageBoxOptions.DefaultDesktopOnly);
-
-                switch (errorMessage)
+                if (UserPrompt.Current.AskYesNo($"A mod with the name '{modName}' already exists. Do you want to overwrite the mod install.", "Warning"))
                 {
-                    case MessageBoxResult.Yes:
-                        MainViewModel.overwriteMod = true;
-                        Directory.Delete(modPath, true);
-                        break;
-                    case MessageBoxResult.No:
-                        throw new ModAlreadyExistsExceptions(modName);
+                    OverwriteMod = true;
+                    Directory.Delete(modPath, true);
                 }
+                else
+                    throw new ModAlreadyExistsExceptions(modName);
             }
 
             Directory.CreateDirectory(modPath);
@@ -326,19 +323,15 @@ namespace OpenKh.Tools.ModsManager.Services
             };
             if (modPaths.Any(mod => Directory.Exists(mod)))
             {
-                var errorMessage = MessageBox.Show($"A mod with the name '{repositoryName}' already exists. Do you want to overwrite the mod install.", "Warning", MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No , MessageBoxOptions.DefaultDesktopOnly);
-
-                switch (errorMessage)
+                if (UserPrompt.Current.AskYesNo($"A mod with the name '{repositoryName}' already exists. Do you want to overwrite the mod install.", "Warning"))
                 {
-                    case MessageBoxResult.Yes:
-                        MainViewModel.overwriteMod = true;
-                        foreach (var existingModPath in modPaths.Where(Directory.Exists))
-                            await CleanModFiles(existingModPath);
-                        await ClearOldMods(repositoryName);
-                        break;
-                    case MessageBoxResult.No:
-                        throw new ModAlreadyExistsExceptions(repositoryName);
+                    OverwriteMod = true;
+                    foreach (var existingModPath in modPaths.Where(Directory.Exists))
+                    await CleanModFiles(existingModPath);
+                    await ClearOldMods(repositoryName);
                 }
+                else
+                    throw new ModAlreadyExistsExceptions(repositoryName);
             }
             var modPath = modPaths[0];
             Directory.CreateDirectory(modPath);
@@ -392,17 +385,13 @@ namespace OpenKh.Tools.ModsManager.Services
             string modPath = GetModPath(modName);
             if (Directory.Exists(modPath))
             {
-                var errorMessage = MessageBox.Show($"A mod with the name '{modName}' already exists. Do you want to overwrite the mod install.", "Warning", MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No, MessageBoxOptions.DefaultDesktopOnly);
-
-                switch (errorMessage)
+                if (UserPrompt.Current.AskYesNo($"A mod with the name '{modName}' already exists. Do you want to overwrite the mod install.", "Warning"))
                 {
-                    case MessageBoxResult.Yes:
-                        MainViewModel.overwriteMod = true;
-                        Directory.Delete(modPath, true);
-                        break;
-                    case MessageBoxResult.No:
-                        throw new ModAlreadyExistsExceptions(modName);
+                    OverwriteMod = true;
+                    Directory.Delete(modPath, true);
                 }
+                else
+                    throw new ModAlreadyExistsExceptions(modName);
             }
             Directory.CreateDirectory(modPath);
             File.Copy(fileName, Path.Combine(modPath, Path.GetFileName(fileName)));
