@@ -32,15 +32,15 @@ Each board has 16 Reward entries ( bytes each)
 
 For some reason the reward is repeated 4 times
 
-| Position | Type    | Description                            |
-| -------- | ------- | -------------------------------------- |
-| 0x00     | int8[2] | < unknown >                            |
-| 0x02     | int8[2] | Padding?                               |
-| 0x04     | int8    | [Item 1 Id](../dictionary/items)       |
-| 0x05     | int8    | [Item 1 Category](../dictionary/items) |
-| 0x06     | int8    | Item 2 Id                              |
-| 0x07     | int8    | Item 2 Category                        |
-| 0x08     | int8    | Item 3 Id                              |
-| 0x09     | int8    | Item 3 Category                        |
-| 0x0A     | int8    | Item 4 Id                              |
-| 0x0B     | int8    | Item 4 Category                        |
+| Position | Type    | Description                               |
+| -------- | ------- | ----------------------------------------- |
+| 0x00     | int8[2] | < unknown >                               |
+| 0x02     | int8[2] | Padding?                                  |
+| 0x04     | int8    | [Item 1 Id](../../dictionary/items)       |
+| 0x05     | int8    | [Item 1 Category](../../dictionary/items) |
+| 0x06     | int8    | Item 2 Id                                 |
+| 0x07     | int8    | Item 2 Category                           |
+| 0x08     | int8    | Item 3 Id                                 |
+| 0x09     | int8    | Item 3 Category                           |
+| 0x0A     | int8    | Item 4 Id                                 |
+| 0x0B     | int8    | Item 4 Category                           |

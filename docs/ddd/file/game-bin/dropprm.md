@@ -25,12 +25,12 @@ Each entry contains 7 prize structures. The first three structures are limited t
 
 ## Prize Structure
 
-| Position | Type | Description                          |
-| -------- | ---- | ------------------------------------ |
-| 0x00     | int8 | [Item Id](../dictionary/items)       |
-| 0x01     | int8 | [Item Category](../dictionary/items) |
-| 0x02     | int8 | Padding                              |
-| 0x03     | int8 | Chance (%)                           |
+| Position | Type | Description                             |
+| -------- | ---- | ----------------------------------------|
+| 0x00     | int8 | [Item Id](../../dictionary/items)       |
+| 0x01     | int8 | [Item Category](../../dictionary/items) |
+| 0x02     | int8 | Padding                                 |
+| 0x03     | int8 | Chance (%)                              |
 
 Below are the orb types and prizes seen in `dropprm.bin`.
 

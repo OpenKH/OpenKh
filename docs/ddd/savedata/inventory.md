@@ -12,7 +12,7 @@ For items that can stack, 2 additional bytes are used to store the amount of the
 | XX XX 00 00 | Item obtained. Is shown in menu and the player holds 0. |
 | XX XX YY Y  | Item obtained. Is shown in menu and the player holds Y. |
 
-Items are contiguous, grouped by category. The whole list is in [Items](../dictionary/items.md) and it is ordered as follows:
+Items are contiguous, grouped by category. The whole list is in [Items](../../dictionary/items.md) and it is ordered as follows:
 
 | Category      | Description           |
 | ------------- | --------------------- |

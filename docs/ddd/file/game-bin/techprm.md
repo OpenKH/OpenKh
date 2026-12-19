@@ -17,7 +17,7 @@ Click a link below to jump to a specific section.
 	- [Magic Techniques](#magic-techniques)
 	- [Link Techniques](#link-techniques)
 	- [Style Techniques](#style-techniques)
-	- [Reality Shift Techniques](#reality-shift-techniques)
+	- [Reality Shift Techniques](#reality-shifts)
 - [Enemy Techniques](#enemy-techniques)
 	- [Dream Eaters](#dream-eaters)
 	- [Bosses](#bosses)
