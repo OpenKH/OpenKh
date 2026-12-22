@@ -6,7 +6,7 @@ Each spirit is 256 bytes long.
 
 | Position | Type      | Description                                                           |
 | -------- | --------- | --------------------------------------------------------------------- |
-| 0x00     | int8      | [Spirit Type](../dictionary/spirits.md)                               |
+| 0x00     | int8      | [Spirit Type](../../dictionary/spirits.md)                            |
 | 0x01     | int8      | < unknown >                                                           |
 | 0x02     | int8      | Disposition and Rank                                                  |
 | 0x03     | int8      | Level                                                                 |

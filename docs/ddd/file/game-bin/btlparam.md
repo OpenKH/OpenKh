@@ -16,26 +16,26 @@ Contains the data for the entities' basic parameters.
 
 | Position | Type     | Description                      |
 | -------- | -------- | -------------------------------- |
-| 0x00        | char[8]  | [Entity](../dictionary/entities) |
-| 0x08        | int16    | < unknown > (%)                  |
-| 0x0A       | int16    | Exp (%)                          |
-| 0x0C       | int8[4]  | < unknown >                      |
-| 0x10       | int16    | Weakness physical (%)            |
-| 0x12       | int16    | Weakness fire (%)                |
-| 0x14       | int16    | Weakness blizzard (%)            |
-| 0x16       | int16    | Weakness thunder (%)             |
-| 0x18       | int16    | Weakness water (%)               |
-| 0x1A       | int16    | Weakness dark (%)                |
-| 0x1C       | int16    | Weakness light (%)               |
-| 0x1E       | int8[14] | < unknown >                      |
-| 0x2C       | int16    | HP (%)                           |
-| 0x2E       | int16    | Attack (%)                       |
-| 0x30       | int16    | Magic (%)                        |
-| 0x32       | int16    | Defense (%)                      |
-| 0x34       | int8[4]  | < unknown >                      |
-| 0x38       | int8[2]  | [Status Flags](#Status-Flags)    |
-| 0x3A       | int8     | < unknown >                      |
-| 0x40       | int8[13] | Reserved for runtime             |
+| 0x00     | char[8]  | [Entity](../../dictionary/entities) |
+| 0x08     | int16    | < unknown > (%)                  |
+| 0x0A     | int16    | Exp (%)                          |
+| 0x0C     | int8[4]  | < unknown >                      |
+| 0x10     | int16    | Weakness physical (%)            |
+| 0x12     | int16    | Weakness fire (%)                |
+| 0x14     | int16    | Weakness blizzard (%)            |
+| 0x16     | int16    | Weakness thunder (%)             |
+| 0x18     | int16    | Weakness water (%)               |
+| 0x1A     | int16    | Weakness dark (%)                |
+| 0x1C     | int16    | Weakness light (%)               |
+| 0x1E     | int8[14] | < unknown >                      |
+| 0x2C     | int16    | HP (%)                           |
+| 0x2E     | int16    | Attack (%)                       |
+| 0x30     | int16    | Magic (%)                        |
+| 0x32     | int16    | Defense (%)                      |
+| 0x34     | int8[4]  | < unknown >                      |
+| 0x38     | int8[2]  | [Status Flags](#status-flags)    |
+| 0x3A     | int8     | < unknown >                      |
+| 0x40     | int8[13] | Reserved for runtime             |
 
 ---
 
