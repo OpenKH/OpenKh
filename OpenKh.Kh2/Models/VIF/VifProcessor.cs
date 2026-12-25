@@ -105,12 +105,10 @@ namespace OpenKh.Kh2.Models.VIF
                 VifCommon.VifFace face = mesh.Faces[iFace];
 
                 // CHECK IF NEW PACKAGE IS NEEDED
-                if (currentPacket.getPacketLengthInVPUWithBones() + face.worstCaseScenarioVpuSize() >= 0xFF)
-                {
-                    throw new System.Exception("DmaVifPacket size exceeded - reduce MEMORY_LIMIT");
-                }
-                else if (currentPacket.UvCoords.Count >= VERTEX_LIMIT ||
-                         currentPacket.getPacketLengthInVPUWithBones() + face.worstCaseScenarioVpuSize() >= MEMORY_LIMIT)
+                // ADJUSTED BY PARAMS LIMIT
+                if (currentPacket.UvCoords.Count > 0 &&
+                    (currentPacket.UvCoords.Count >= VERTEX_LIMIT ||
+                     currentPacket.getPacketLengthInVPUWithBones() + face.worstCaseScenarioVpuSize() >= MEMORY_LIMIT))
                 {
                     for (int i = 0; i < currentPacket.PositionIds.Count; i++)
                     {
@@ -123,6 +121,11 @@ namespace OpenKh.Kh2.Models.VIF
                     vifPackets.Add(currentPacket);
                     currentPacket = new VifPacket();
                     weightCountByVertex = new List<int>();
+                }
+                // HARD LIMIT
+                if (currentPacket.getPacketLengthInVPUWithBones() + face.worstCaseScenarioVpuSize() >= 0xFF)
+                {
+                    throw new System.Exception("DmaVifPacket size exceeded. A single face does not fit in a packet.");
                 }
 
                 // Add vertex data
@@ -184,14 +187,10 @@ namespace OpenKh.Kh2.Models.VIF
                 VifCommon.VifFace face = mesh.Faces[i];
 
                 // CHECK IF NEW PACKAGE IS NEEDED
-                // HARD LIMIT
-                if (currentPacket.getPacketLengthInVPUWithBones() + face.worstCaseScenarioVpuSize() >= 0xFF)
-                {
-                    throw new System.Exception("DmaVifPacket size exceeded. Reduce memory limit.");
-                }
                 // ADJUSTED BY PARAMS LIMIT
-                else if (currentPacket.UvCoords.Count + 3 > VERTEX_LIMIT ||
-                         currentPacket.getPacketLengthInVPUWithBones() + face.worstCaseScenarioVpuSize() >= MEMORY_LIMIT)
+                if (currentPacket.UvCoords.Count > 0 &&
+                    (currentPacket.UvCoords.Count + 3 > VERTEX_LIMIT ||
+                     currentPacket.getPacketLengthInVPUWithBones() + face.worstCaseScenarioVpuSize() >= MEMORY_LIMIT))
                 {
                     currentPacket.optimizeCoordSpace();
                     foreach (VifCommon.VifVertex iVertex in verticesInCurrentPacket)
@@ -205,6 +204,11 @@ namespace OpenKh.Kh2.Models.VIF
                     vifPackets.Add(currentPacket);
                     currentPacket = new VifPacket();
                     verticesInCurrentPacket = new List<VifCommon.VifVertex>();
+                }
+                // HARD LIMIT
+                if (currentPacket.getPacketLengthInVPUWithBones() + face.worstCaseScenarioVpuSize() >= 0xFF)
+                {
+                    throw new System.Exception("DmaVifPacket size exceeded. A single face does not fit in a packet.");
                 }
 
                 // ADD VERTICES
