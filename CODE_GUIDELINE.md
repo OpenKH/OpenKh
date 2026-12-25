@@ -124,6 +124,14 @@ Every line of code is supposed to be covered by unit testing. The approach used 
 
 The advantage of this method is it allows us to be 100% sure that everything works as expected. This gives more confidence in the event of refactoring. Since tests are automated, they require only seconds to run.
 
+## Policy Regarding LLMs (Large Language Models)
+
+The code that is pull requested and to be merged to OpenKH as of 12/25/26 is not to have any LLM influence of any kind due to the community vote. Whether it be assistance for even one line of code or otherwise being fully written by an LLM.
+
+Code that was merged before the aforementioned date is to be rewritten and humanized.
+
+Any pull requests that are found to contain LLM influence is to be denied and closed immediately.
+
 ## Conclusion
 
 While it may be the best practice to follow these guidelines to make code more readable, easy to use, extensive, and portable, they're not necessarily strictly enforced! We recognize that everyone has their own coding style and preferences, so taking that into account is important for a project of this scope. As such, discussion and questions regarding someone's syntax in comparison to another's is perfectly fine as long as it remains civil and provides a good experience for everyone involved. [Built by a friendly community, for a friendly community!](CODE_OF_CONDUCT.md)

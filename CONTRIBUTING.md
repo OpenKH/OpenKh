@@ -25,6 +25,8 @@ To request a feature, [open a new issue](https://github.com/OpenKH/OpenKh/issues
 
 [This](CODE_GUIDELINE.md) is a document that gives an idea of the code requirements to have your content merged into the master branch. For the most part, as long as the code works as intended and can be cleaned up later if needed, it's more than welcome! While C# is the primary language, other languages are welcome as long as they do not compromise the usability or readability of the toolchain or codebase!
 
+This guideline also contains OpenKH's current stance and policy regarding LLMs.
+
 ## Documents contribution
 
 Documentation is really important, as it is what everyone (including non-coders) can read and understand. It includes all technical research done for the games in the series, such as file formats, differences between various version of the game in question, unused content, how to use the libraries, tools, or modding tutorials, etc. RAM hacking content is more than welcome too.
